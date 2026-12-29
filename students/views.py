@@ -1,13 +1,16 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import StudentForm
 from .models import Student
 
 
+@login_required
 def student_list(request):
     students = Student.objects.all()
     return render(request, "students/student_list.html", {"students": students})
 
 
+@login_required
 def add_student(request):
     if request.method == "POST":
         form = StudentForm(request.POST)
@@ -19,6 +22,7 @@ def add_student(request):
     return render(request, "students/student_form.html", {"form": form})
 
 
+@login_required
 def edit_student(request, pk):
     student = get_object_or_404(Student, pk=pk)
     if request.method == "POST":
@@ -31,10 +35,10 @@ def edit_student(request, pk):
     return render(request, "students/student_form.html", {"form": form})
 
 
+@login_required
 def delete_student(request, pk):
     student = get_object_or_404(Student, pk=pk)
     if request.method == "POST":
         student.delete()
         return redirect("student_list")
-    return render(request, "students/student_confirm_delete.html", {"student": student})    
-
+    return render(request, "students/student_confirm_delete.html", {"student": student})
