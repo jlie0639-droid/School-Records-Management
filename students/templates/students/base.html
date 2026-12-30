@@ -1,21 +1,47 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Students{% endblock %}</title>
+    <title>{% block title %}School Records{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'students/style.css' %}">
 </head>
 
-<body>
-    <header>
-        <h1>School Records</h1>
-    </header>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+<body class="{% if user.is_authenticated %}app{% else %}guest{% endif %}">
+    {% if user.is_authenticated %}
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">SR</span>
+            <span class="brand-name">School Records</span>
+        </div>
+        <nav class="nav">
+            <a class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}"
+                href="{% url 'student_list' %}">Students</a>
+            <a class="nav-link {% if request.resolver_match.url_name == 'add_student' %}active{% endif %}"
+                href="{% url 'add_student' %}">Add student</a>
+            <a class="nav-link" href="{% url 'admin:index' %}">Admin site</a>
+        </nav>
+        <div class="sidebar-footer">
+            <p class="signed-in">Signed in as <strong>{{ user.username }}</strong></p>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-light">Log out</button>
+            </form>
+        </div>
+    </aside>
+    {% endif %}
+    <div class="content">
+        {% if user.is_authenticated %}
+        <header class="topbar">
+            <h1>{% block heading %}{% endblock %}</h1>
+        </header>
+        {% endif %}
+        <main class="page">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 </body>
 
 </html>

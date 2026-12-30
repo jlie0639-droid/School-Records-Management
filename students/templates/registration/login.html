@@ -3,10 +3,17 @@
 {% block title %}Log in{% endblock %}
 
 {% block content %}
-<h2>Log in</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Log in</button>
-</form>
+<section class="auth-card">
+    <div class="brand brand-dark">
+        <span class="brand-mark">SR</span>
+        <span class="brand-name">School Records</span>
+    </div>
+    <h2>Welcome back</h2>
+    <p class="muted">Log in to manage student records.</p>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+</section>
 {% endblock %}
